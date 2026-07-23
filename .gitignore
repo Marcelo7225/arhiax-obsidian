@@ -1,0 +1,14 @@
+# Build output
+main.js
+*.js.map
+
+# Deps
+node_modules/
+
+# Never commit plugin runtime data — may hold tokens / secrets
+data.json
+.obsidian/plugins/**/data.json
+
+# OS / editor
+.DS_Store
+Thumbs.db

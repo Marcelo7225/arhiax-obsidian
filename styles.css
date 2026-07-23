@@ -1,0 +1,33 @@
+/* ARHIAX Super Cerebro — el semáforo de desenlaces. Solo presentación. */
+:root {
+  --arhiax-deny: #d64550;   /* CUARENTENAR / DENEGAR */
+  --arhiax-warn: #e0a030;   /* ABSTENER / ESCALAR   */
+  --arhiax-attest: #3aa0a0; /* PERMITIR-CON-ATESTACIÓN */
+  --arhiax-ok: #4caf6d;     /* PERMITIR */
+}
+
+.arhiax-status-icon { vertical-align: middle; }
+.arhiax-status-label { font-weight: 600; }
+.arhiax-status-att { opacity: 0.85; }
+
+.arhiax-tone-deny .arhiax-status-label { color: var(--arhiax-deny); }
+.arhiax-tone-warn .arhiax-status-label { color: var(--arhiax-warn); }
+.arhiax-tone-attest .arhiax-status-label { color: var(--arhiax-attest); }
+.arhiax-tone-ok .arhiax-status-label { color: var(--arhiax-ok); }
+
+/* Insignia de atestación estampada en la nota (WS-7). */
+.arhiax-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.1em 0.6em;
+  border-radius: 10px;
+  font-size: 0.8em;
+  border: 1px solid var(--background-modifier-border);
+}
+.arhiax-badge.arhiax-tone-deny { border-color: var(--arhiax-deny); color: var(--arhiax-deny); }
+.arhiax-badge.arhiax-tone-warn { border-color: var(--arhiax-warn); color: var(--arhiax-warn); }
+.arhiax-badge.arhiax-tone-attest { border-color: var(--arhiax-attest); color: var(--arhiax-attest); }
+.arhiax-badge.arhiax-tone-ok { border-color: var(--arhiax-ok); color: var(--arhiax-ok); }
+
+.arhiax-settings-note { opacity: 0.75; font-size: 0.9em; }

@@ -1,0 +1,19 @@
+{
+  "name": "arhiax-obsidian",
+  "version": "0.0.1",
+  "description": "ARHIAX Super Cerebro — Obsidian shell for the ARHIAX Brain deontic governance runtime.",
+  "license": "0BSD",
+  "private": true,
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "latest",
+    "typescript": "^5.4.0"
+  }
+}

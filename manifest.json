@@ -1,0 +1,10 @@
+{
+  "id": "arhiax-superbrain",
+  "name": "ARHIAX Super Cerebro",
+  "version": "0.0.1",
+  "minAppVersion": "1.4.0",
+  "description": "Cascarón ARHIAX sobre Obsidian: pinta el desenlace deóntico, la medida de la ausencia («falta X% ± Y%») y la evidencia viva que resuelve el gate ARHIAX Brain. El plugin nunca decide — solo transporta y pinta.",
+  "author": "Sinergia Consulting Group",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}
