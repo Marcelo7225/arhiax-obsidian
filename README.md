@@ -30,22 +30,58 @@ El puente entre ambos es el **sidecar HTTP local** (`127.0.0.1` + token), que en
 
 ## Estado
 
-**Scaffold (v0.0.1).** Estructura completa y cliente tipado contra el contrato real
-(`ATKInput` → `ATKDecision`). **Pendiente:** `npm install`, build con esbuild, y el
-sidecar en el otro extremo. La ingesta nota → dos capturas de cobertura es WS-6.
+**v0.1.0.** Puente de punta a punta funcionando contra el sidecar real: comando,
+ribbon, barra de estado clickeable, menú contextual sobre notas, insignia de
+estampado real en el cuerpo de la nota (no un placeholder), y chequeo de salud
+del sidecar al abrir Obsidian. **Pendiente (WS-6):** derivar las dos capturas de
+cobertura del contenido real de la nota vía la ingesta del Brain — hoy el input
+enviado al gate es de forma fija, para ejercitar el puente; el gate sigue siendo
+quien decide.
+
+## Instalación para uso (no-dev)
+
+1. Arranca el sidecar (una vez, en una terminal — ver `sidecar/README.md` para
+   detalle):
+   ```bash
+   export ARHIAX_BRAIN_PATH="/ruta/al/checkout/de/Arhiax_Brain"
+   python sidecar/server.py
+   ```
+   Copia el token que imprime en consola (o fija el tuyo con
+   `ARHIAX_SIDECAR_TOKEN` antes de arrancar).
+2. En Obsidian: **Ajustes → Community plugins**, confirma que "ARHIAX Super
+   Cerebro" aparece habilitado. Si no, actívalo ahí.
+3. Abre **Ajustes → ARHIAX Super Cerebro** y pega el token del paso 1 (la URL
+   por defecto `http://127.0.0.1:8789` ya coincide con el puerto del sidecar).
+   Pulsa "Probar conexión con el sidecar" para confirmar.
+4. Abre cualquier nota y usa cualquiera de estas tres formas de evaluarla:
+   - Ícono de la marca ARHIAX en la barra lateral izquierda (ribbon).
+   - Paleta de comandos (`Ctrl/Cmd+P`) → "ARHIAX: Evaluar cobertura de la nota
+     activa".
+   - Clic derecho sobre la nota (en el explorador de archivos) → "ARHIAX:
+     Evaluar esta nota".
+5. El desenlace aparece como Notice y en la barra de estado (abajo), coloreado
+   por tono. Si activas "Estampar insignia al renderizar" en Ajustes, además
+   queda pintada una insignia al inicio de la nota en modo lectura — se borra
+   sola si editas la nota después, para no mostrar nunca un desenlace obsoleto.
+
+Si el sidecar no está corriendo, un aviso aparece solo una vez al abrir el
+vault (configurable en Ajustes → "Verificar sidecar al iniciar Obsidian").
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev      # esbuild en watch → main.js
+npm run build    # tsc -noEmit + esbuild production → main.js listo para distribuir
 ```
 
-Para probar en Obsidian: copiar/enlazar `manifest.json`, `main.js` y `styles.css` en
-`<vault>/.obsidian/plugins/arhiax-superbrain/` y activar el plugin. Configurar la URL y
-el token del sidecar en Ajustes.
+Para probar en Obsidian: copiar `manifest.json`, `main.js` y `styles.css` en
+`<vault>/.obsidian/plugins/arhiax-superbrain/` y activar el plugin (o habilitar
+su id en `.obsidian/community-plugins.json`).
 
 ## Comandos
 
 - **ARHIAX: Evaluar cobertura de la nota activa** — envía al gate y pinta el desenlace.
 - **ARHIAX: Probar conexión con el sidecar** — verifica el puente.
+- **ARHIAX: Evaluar esta nota** (menú contextual, clic derecho sobre el archivo) —
+  igual que el comando anterior, sin necesidad de tener la nota abierta.

@@ -6,6 +6,7 @@ export interface ArhiaxSettings {
   sidecarToken: string;
   timeoutMs: number;
   stampOnRender: boolean;
+  healthCheckOnLoad: boolean;
 }
 
 export const DEFAULT_SETTINGS: ArhiaxSettings = {
@@ -13,6 +14,7 @@ export const DEFAULT_SETTINGS: ArhiaxSettings = {
   sidecarToken: "",
   timeoutMs: 2000,
   stampOnRender: false,
+  healthCheckOnLoad: true,
 };
 
 export class ArhiaxSettingTab extends PluginSettingTab {
@@ -57,11 +59,23 @@ export class ArhiaxSettingTab extends PluginSettingTab {
       });
 
     new Setting(containerEl)
-      .setName("Estampar atestación al renderizar")
-      .setDesc("Anota cada nota con «Ausencia estimada: X% (± Y%)» al abrirla (MVP: opt-in).")
+      .setName("Estampar insignia al renderizar")
+      .setDesc(
+        "Pinta una insignia con el último desenlace evaluado al leer la nota. Se borra si la nota cambia (nunca queda obsoleta)."
+      )
       .addToggle((t) =>
         t.setValue(this.plugin.settings.stampOnRender).onChange(async (v) => {
           this.plugin.settings.stampOnRender = v;
+          await this.plugin.saveSettings();
+        })
+      );
+
+    new Setting(containerEl)
+      .setName("Verificar sidecar al iniciar Obsidian")
+      .setDesc("Aviso sutil si el sidecar no responde al abrir el vault. No bloquea nada.")
+      .addToggle((t) =>
+        t.setValue(this.plugin.settings.healthCheckOnLoad).onChange(async (v) => {
+          this.plugin.settings.healthCheckOnLoad = v;
           await this.plugin.saveSettings();
         })
       );

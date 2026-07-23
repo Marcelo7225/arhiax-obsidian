@@ -1,6 +1,6 @@
 {
   "name": "arhiax-obsidian",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "ARHIAX Super Cerebro — Obsidian shell for the ARHIAX Brain deontic governance runtime.",
   "license": "0BSD",
   "private": true,

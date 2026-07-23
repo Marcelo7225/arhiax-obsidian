@@ -11,14 +11,15 @@ Obsidian, no se redistribuye una copia rebrandeada.
 | Elemento de UI | ¿Alcanzable por plugin/CSS/tema? | Cómo (API/selector) | Notas |
 |---|---|---|---|
 | Nombre del plugin en la lista de plugins | **SÍ** | `manifest.json` → `name`, `description`, `author` | Ya hecho: `"ARHIAX Super Cerebro"`. |
-| Ícono de ribbon (barra lateral izquierda) | **SÍ** | `Plugin.addRibbonIcon(icon, title, cb)` | Ya en `main.ts` (`brain-circuit`). Puede ser un ícono Lucide propio o SVG custom vía `addIcon()`. |
+| Ícono de ribbon (barra lateral izquierda) | **SÍ** | `Plugin.addRibbonIcon(icon, title, cb)` | Ícono propio vía `addIcon()` (`arhiax-mark`, SVG custom), no Lucide genérico. Reutilizado en status bar y en la insignia estampada. |
 | Barra de estado (abajo) | **SÍ** | `Plugin.addStatusBarItem()` | Ya implementado: semáforo de desenlace + «falta X% ± Y%». |
 | Paneles laterales propios (vistas) | **SÍ** | `registerView(type, (leaf) => new MyItemView(leaf))` | Patrón de referencia: `obsidian-maps` (vista de Bases). Para el panel de evidencia viva (ledger) — WS-7. |
 | Comandos (paleta Ctrl/Cmd+P) | **SÍ** | `Plugin.addCommand({id, name, callback})` | Nombre 100% libre, ej. "ARHIAX: Evaluar cobertura de la nota activa". |
+| Ítem de menú contextual (clic derecho sobre archivo) | **SÍ** | `workspace.on("file-menu", (menu, file) => menu.addItem(...))` | Implementado: "ARHIAX: Evaluar esta nota" sobre archivos `.md`. |
 | Pestaña de Ajustes del plugin | **SÍ** | `PluginSettingTab` | Ya implementado (`settings.ts`). |
 | Notificaciones (toast) | **SÍ** | `new Notice(text)` | Usado para pintar el desenlace. |
 | Colores del semáforo, tipografía, espaciado en el editor/preview | **SÍ** | Tema CSS: variables (`--arhiax-*`) + selectores de Obsidian (`.markdown-preview-view`, `.cm-*`) | Ya en `styles.css`. Un tema completo (fork de `obsidian-sample-theme`, MIT) puede re-skinar toda la app. |
-| Insignias inline en el texto renderizado | **SÍ** | `registerMarkdownPostProcessor((el, ctx) => …)` | Placeholder ya en `main.ts`; se activa en WS-6/7. |
+| Insignias inline en el texto renderizado | **SÍ** | `registerMarkdownPostProcessor((el, ctx) => …)` | Implementado (v0.1.0): estampa el último desenlace evaluado de esa nota, se invalida sola si la nota cambia. La cobertura real por contenido (dos capturas del estimador) sigue en WS-6/7. |
 | Vistas de datos tipo tablero (Bases) | **SÍ, con Bases (plugin core)** | Core plugin `bases` ya activo en tu vault; API de vistas custom sobre Bases (ver `obsidian-maps` como plano de referencia) | Bases es de Obsidian, pero una vista de gobernanza ARHIAX sobre Bases es 100% nuestra. |
 | Atajos de teclado por defecto de un comando | **SÍ** | `addCommand({... hotkeys: [...]})` | El usuario puede remapear igual desde Ajustes → Atajos. |
 | — | — | — | — |

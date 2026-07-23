@@ -6,7 +6,24 @@
   --arhiax-ok: #4caf6d;     /* PERMITIR */
 }
 
-.arhiax-status-icon { vertical-align: middle; }
+.arhiax-statusbar {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.arhiax-statusbar:hover { opacity: 0.85; }
+
+.arhiax-status-icon,
+.arhiax-badge-icon {
+  display: inline-flex;
+  width: 1em;
+  height: 1em;
+  vertical-align: middle;
+}
+.arhiax-status-icon svg,
+.arhiax-badge-icon svg { width: 100%; height: 100%; }
+
 .arhiax-status-label { font-weight: 600; }
 .arhiax-status-att { opacity: 0.85; }
 
@@ -15,16 +32,22 @@
 .arhiax-tone-attest .arhiax-status-label { color: var(--arhiax-attest); }
 .arhiax-tone-ok .arhiax-status-label { color: var(--arhiax-ok); }
 
-/* Insignia de atestación estampada en la nota (WS-7). */
+/* Insignia de atestación estampada en la nota (estampado real, no placeholder). */
 .arhiax-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4em;
-  padding: 0.1em 0.6em;
+  padding: 0.15em 0.7em;
+  margin-bottom: 0.6em;
   border-radius: 10px;
   font-size: 0.8em;
   border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  width: fit-content;
 }
+.arhiax-badge-label { font-weight: 600; }
+.arhiax-badge-att { opacity: 0.8; }
+
 .arhiax-badge.arhiax-tone-deny { border-color: var(--arhiax-deny); color: var(--arhiax-deny); }
 .arhiax-badge.arhiax-tone-warn { border-color: var(--arhiax-warn); color: var(--arhiax-warn); }
 .arhiax-badge.arhiax-tone-attest { border-color: var(--arhiax-attest); color: var(--arhiax-attest); }
