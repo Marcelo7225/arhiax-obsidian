@@ -12,3 +12,7 @@ data.json
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Sidecar (Python)
+__pycache__/
+*.pyc

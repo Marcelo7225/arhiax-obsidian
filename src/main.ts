@@ -96,7 +96,7 @@ export default class ArhiaxPlugin extends Plugin {
     }
     const input: ATKInput = {
       aibom: {}, // el sidecar completa el AIBOM real del despliegue
-      response: { served: true },
+      response_served: true,
       content: { lang: "es" },
     };
     try {

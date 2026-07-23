@@ -61,18 +61,25 @@ export interface ATKDecision {
   coverage_estimate?: Record<string, unknown> | null;
 }
 
-/** Entrada al gate — subconjunto pragmático de ATKInput para el MVP del cascarón. */
+/**
+ * Entrada al gate — espejo EXACTO de arhiax_atk.kernel.ATKInput (campos reales
+ * leídos de kernel.py, no supuestos). `response_served` es un bool plano, NO
+ * un objeto anidado `{served}` — error corregido tras leer el dataclass real.
+ */
 export interface ATKInput {
   aibom?: Record<string, unknown>;
-  response?: { served?: boolean };
+  response_served?: boolean;
   coverage?: Record<string, unknown> | null;
-  retrieval?: Record<string, unknown>;
+  agent?: Record<string, unknown>;
+  signals?: Record<string, unknown>;
+  action?: string;
+  signoff?: Record<string, unknown>;
   gap?: Record<string, unknown>;
+  retrieval?: Record<string, unknown>;
+  context?: Record<string, unknown>;
+  system?: Record<string, unknown>;
   subject?: Record<string, unknown>;
   decision?: Record<string, unknown>;
   request?: Record<string, unknown>;
   content?: Record<string, unknown>;
-  agent?: Record<string, unknown>;
-  signals?: Record<string, unknown>;
-  [k: string]: unknown;
 }
